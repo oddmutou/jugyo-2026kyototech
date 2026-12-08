@@ -25,6 +25,13 @@ if (empty($followee_user)) {
   return;
 }
 
+// 自分自身はフォローできない
+if ((int)$followee_user['id'] === (int)$_SESSION['login_user_id']) {
+  header("HTTP/1.1 400 Bad Request");
+  print("自分自身はフォローできません。");
+  return;
+}
+
 // 現在のフォロー状態をDBから取得
 $select_sth = $dbh->prepare(
   "SELECT * FROM user_relationships"
